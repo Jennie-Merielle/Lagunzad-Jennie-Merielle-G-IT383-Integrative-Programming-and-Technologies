@@ -1,0 +1,26 @@
+<div class="admin-user-container">
+  <div class="sparkles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="admin-user-box">
+    <h2> 𐙚˚࿔ Select Role 𝜗𝜚˚</h2>
+    <p>Choose whether you are an Admin or a User</p>
+
+    <div class="button-group">
+      <button class="role-btn admin-btn" (click)="selectRole('Admin')">Admin</button>
+      <button class="role-btn user-btn" (click)="selectRole('User')">User</button>
+    </div>
+
+    <div class="result" *ngIf="selectedRole">
+      You selected: <strong>{{ selectedRole }}</strong>
+    </div>
+  </div>
+</div>
