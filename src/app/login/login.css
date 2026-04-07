@@ -281,3 +281,22 @@ button:hover {
 button:active {
   transform: scale(0.97);
 }
+
+.signup-link {
+  text-align: center;
+  margin-top: 18px;
+  color: #8b4c6b;
+  font-size: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.signup-link a {
+  color: #d63384;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
