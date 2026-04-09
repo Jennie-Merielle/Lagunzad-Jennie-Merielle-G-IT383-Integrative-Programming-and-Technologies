@@ -11,206 +11,135 @@
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at top left, #ffd6e7 0%, transparent 35%),
-    radial-gradient(circle at bottom right, #ffb7d5 0%, transparent 35%),
-    linear-gradient(135deg, #fff0f6, #ffd9ec, #ffc1dd);
+    radial-gradient(circle at top left, #ffe6f1 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #ffc9df 0%, transparent 30%),
+    linear-gradient(135deg, #fff8fb, #fdebf3, #f9dce8);
+  padding: 24px;
 }
 
-/* rotating gradient layers */
 .login-container::before,
 .login-container::after {
   content: '';
   position: absolute;
-  width: 180%;
-  height: 180%;
-  top: -40%;
-  left: -40%;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 50%;
+  inset: -20%;
   background:
-    radial-gradient(circle, rgba(255, 79, 163, 0.28) 0%, transparent 28%),
-    radial-gradient(circle, rgba(255, 133, 193, 0.22) 0%, transparent 30%),
-    radial-gradient(circle, rgba(255, 194, 217, 0.20) 0%, transparent 34%);
-  filter: blur(50px);
-}
-
-.login-container::before {
-  animation: floatMesh 18s ease-in-out infinite alternate;
+    radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.16), transparent 18%),
+    radial-gradient(circle at 70% 65%, rgba(255, 182, 193, 0.18), transparent 20%);
+  filter: blur(42px);
+  animation: meshMove 20s ease-in-out infinite alternate;
+  z-index: 0;
 }
 
 .login-container::after {
-  animation: floatMeshReverse 24s ease-in-out infinite alternate;
-  opacity: 0.8;
+  animation-duration: 28s;
+  opacity: 0.7;
 }
 
-@keyframes floatMesh {
+@keyframes meshMove {
   0% {
-    transform: rotate(0deg) scale(1) translate(0, 0);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.08) translate(30px, -20px);
+    transform: translate(0, 0) scale(1) rotate(0deg);
   }
   100% {
-    transform: rotate(360deg) scale(1) translate(-20px, 30px);
+    transform: translate(30px, -20px) scale(1.08) rotate(10deg);
   }
 }
 
-@keyframes floatMeshReverse {
-  0% {
-    transform: rotate(360deg) scale(1) translate(0, 0);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.12) translate(-40px, 20px);
-  }
-  100% {
-    transform: rotate(0deg) scale(1) translate(20px, -30px);
-  }
-}
-
-/* cursor glow */
-.cursor-glow {
-  position: fixed;
-  width: 280px;
-  height: 280px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(circle, rgba(255, 105, 180, 0.28) 0%, rgba(255, 105, 180, 0.08) 35%, transparent 70%);
-  filter: blur(18px);
-  transition: left 0.12s linear, top 0.12s linear;
-}
-
-/* sparkles */
 .sparkles {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  z-index: 1;
   pointer-events: none;
+  z-index: 1;
 }
 
 .sparkles span {
   position: absolute;
-  display: block;
-  width: 10px;
-  height: 10px;
-  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,192,203,0.9) 45%, transparent 70%);
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
-  animation: sparkleFloat linear infinite;
+  width: 12px;
+  height: 12px;
   opacity: 0;
+  animation: sparkleFloat linear infinite;
 }
 
 .sparkles span::before,
 .sparkles span::after {
   content: '';
   position: absolute;
-  background: rgba(255, 255, 255, 0.85);
   left: 50%;
   top: 50%;
+  background: rgba(255, 255, 255, 0.95);
   transform: translate(-50%, -50%);
-  border-radius: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
 .sparkles span::before {
   width: 2px;
-  height: 16px;
+  height: 18px;
 }
 
 .sparkles span::after {
-  width: 16px;
+  width: 18px;
   height: 2px;
 }
 
-.sparkles span:nth-child(1) {
-  left: 8%;
-  animation-duration: 8s;
-  animation-delay: 0s;
-}
-
-.sparkles span:nth-child(2) {
-  left: 18%;
-  animation-duration: 11s;
-  animation-delay: 2s;
-}
-
-.sparkles span:nth-child(3) {
-  left: 32%;
-  animation-duration: 9s;
-  animation-delay: 1s;
-}
-
-.sparkles span:nth-child(4) {
-  left: 48%;
-  animation-duration: 12s;
-  animation-delay: 4s;
-}
-
-.sparkles span:nth-child(5) {
-  left: 63%;
-  animation-duration: 10s;
-  animation-delay: 3s;
-}
-
-.sparkles span:nth-child(6) {
-  left: 76%;
-  animation-duration: 13s;
-  animation-delay: 1.5s;
-}
-
-.sparkles span:nth-child(7) {
-  left: 88%;
-  animation-duration: 9s;
-  animation-delay: 5s;
-}
-
-.sparkles span:nth-child(8) {
-  left: 95%;
-  animation-duration: 11s;
-  animation-delay: 2.5s;
-}
+.sparkles span:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+.sparkles span:nth-child(2) { left: 25%; animation-duration: 10s; animation-delay: 1.5s; }
+.sparkles span:nth-child(3) { left: 45%; animation-duration: 11s; animation-delay: 3s; }
+.sparkles span:nth-child(4) { left: 60%; animation-duration: 9s; animation-delay: 2s; }
+.sparkles span:nth-child(5) { left: 80%; animation-duration: 12s; animation-delay: 4s; }
+.sparkles span:nth-child(6) { left: 92%; animation-duration: 10s; animation-delay: 2.5s; }
 
 @keyframes sparkleFloat {
   0% {
-    transform: translateY(110vh) scale(0.5) rotate(0deg);
+    transform: translateY(110vh) rotate(0deg) scale(0.5);
     opacity: 0;
   }
-  10% {
+  12% {
     opacity: 1;
   }
   50% {
-    transform: translateY(50vh) scale(1) rotate(90deg);
-    opacity: 0.9;
+    transform: translateY(45vh) rotate(90deg) scale(1);
+    opacity: 0.85;
   }
   100% {
-    transform: translateY(-10vh) scale(0.6) rotate(180deg);
+    transform: translateY(-10vh) rotate(180deg) scale(0.6);
     opacity: 0;
   }
 }
 
-/* login card */
+.cursor-glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(248, 87, 166, 0.18) 0%, rgba(248, 87, 166, 0.06) 40%, transparent 72%);
+  filter: blur(18px);
+  transition: left 0.12s linear, top 0.12s linear;
+}
+
 .login-box {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 390px;
-  padding: 36px 30px;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.28);
+  max-width: 500px;
+  padding: 38px 32px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
-    0 20px 60px rgba(255, 105, 180, 0.20),
-    0 8px 24px rgba(255, 255, 255, 0.18) inset;
-  animation: fadeInCard 1s ease;
+    0 24px 70px rgba(214, 92, 145, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  animation: cardIn 0.9s ease;
 }
 
-@keyframes fadeInCard {
+@keyframes cardIn {
   from {
     opacity: 0;
-    transform: translateY(40px) scale(0.96);
+    transform: translateY(24px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -220,66 +149,87 @@
 
 .login-box h2 {
   text-align: center;
-  color: #d63384;
-  margin-bottom: 10px;
-  font-size: 30px;
+  color: #cf3e87;
+  font-size: 38px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  font-weight: 700;
 }
 
 .login-box p {
   text-align: center;
-  color: #9d4b73;
-  margin-bottom: 25px;
-  font-size: 14px;
+  color: #9a617c;
+  font-size: 15px;
+  margin-bottom: 28px;
 }
 
 .form-group {
   margin-bottom: 18px;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 7px;
-  color: #c2185b;
-  font-weight: 700;
+.floating-group {
+  position: relative;
 }
 
-.form-group input {
+.floating-group input {
   width: 100%;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 182, 193, 0.45);
+  padding: 24px 16px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 190, 208, 0.75);
   outline: none;
   background: rgba(255, 255, 255, 0.72);
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  font-size: 16px;
+  color: #8b4c6b;
 }
 
-.form-group input:focus {
-  background: white;
-  box-shadow: 0 0 18px rgba(255, 79, 163, 0.28);
-  border-color: rgba(255, 105, 180, 0.5);
+.floating-group input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #f08dbf;
+  box-shadow: 0 0 0 4px rgba(240, 141, 191, 0.14);
+}
+
+.floating-group label {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  color: #b2708e;
+  font-size: 15px;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  background: transparent;
+}
+
+.floating-group input:focus + label,
+.floating-group input:not(:placeholder-shown) + label {
+  top: 8px;
+  font-size: 11px;
+  color: #cf3e87;
+  letter-spacing: 0.2px;
 }
 
 button {
   width: 100%;
-  padding: 13px;
-  border-radius: 14px;
+  padding: 14px;
+  border-radius: 16px;
   border: none;
-  background: linear-gradient(135deg, #ff4fa3, #ff85c1);
+  background: linear-gradient(135deg, #f857a6, #f08bc1);
   color: white;
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 24px rgba(255, 79, 163, 0.35);
+  transition: all 0.25s ease;
+  box-shadow: 0 12px 24px rgba(248, 87, 166, 0.24);
+  margin-top: 10px;
 }
 
 button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(255, 79, 163, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px rgba(248, 87, 166, 0.3);
 }
 
 button:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .signup-link {
@@ -287,16 +237,56 @@ button:active {
   margin-top: 18px;
   color: #8b4c6b;
   font-size: 14px;
-  position: relative;
-  z-index: 2;
 }
 
 .signup-link a {
-  color: #d63384;
+  color: #cf3e87;
   font-weight: 700;
   text-decoration: none;
 }
 
 .signup-link a:hover {
   text-decoration: underline;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #e14a68;
+  font-size: 13px;
+  font-weight: 600;
+  animation: fadeError 0.22s ease;
+}
+
+.error::before {
+  content: "!";
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(225, 74, 104, 0.12);
+  color: #e14a68;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.invalid-input {
+  border: 1.5px solid #e14a68 !important;
+  box-shadow: 0 0 0 4px rgba(225, 74, 104, 0.10) !important;
+}
+
+@keyframes fadeError {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

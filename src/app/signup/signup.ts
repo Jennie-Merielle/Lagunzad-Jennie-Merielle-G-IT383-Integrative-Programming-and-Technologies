@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './signup.html',
   styleUrls: ['./signup.css']
 })
@@ -18,7 +19,12 @@ export class Signup {
 
   constructor(private router: Router) {}
 
-  onSignup() {
+  onSignup(form: NgForm) {
+    if (form.invalid || this.password !== this.confirmPassword) {
+      form.control.markAllAsTouched();
+      return;
+    }
+
     const newUser = {
       fullName: this.fullName,
       email: this.email,
@@ -33,7 +39,6 @@ export class Signup {
     users.push(newUser);
     localStorage.setItem('registeredUsers', JSON.stringify(users));
 
-    alert('Signup successful!');
     this.router.navigate(['/']);
   }
 }

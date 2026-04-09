@@ -12,63 +12,115 @@
     <h2>𐙚˚࿔ Create Account 𝜗𝜚</h2>
     <p>Please fill in the form to sign up</p>
 
-    <form (ngSubmit)="onSignup()">
-      <div class="form-group">
-        <label for="fullName">Full Name</label>
+    <form #signupForm="ngForm" (ngSubmit)="onSignup(signupForm)">
+      <div class="form-group floating-group">
         <input
           id="fullName"
           type="text"
           name="fullName"
           [(ngModel)]="fullName"
-          placeholder="Enter your full name"
+          #fullNameField="ngModel"
+          required
+          placeholder=" "
+          [class.invalid-input]="fullNameField.invalid && (fullNameField.dirty || fullNameField.touched)"
         />
+        <label for="fullName">Full Name</label>
+        <small class="error"
+          *ngIf="fullNameField.invalid && (fullNameField.dirty || fullNameField.touched)">
+          Full name is required!
+        </small>
       </div>
 
-      <div class="form-group">
-        <label for="email">Email</label>
+      <div class="form-group floating-group">
         <input
           id="email"
           type="email"
           name="email"
           [(ngModel)]="email"
-          placeholder="Enter your email"
+          #emailField="ngModel"
+          required
+          email
+          placeholder=" "
+          [class.invalid-input]="emailField.invalid && (emailField.dirty || emailField.touched)"
         />
+        <label for="email">Email</label>
+        <small class="error"
+          *ngIf="emailField.errors?.['required'] && (emailField.dirty || emailField.touched)">
+          Email is required!
+        </small>
+        <small class="error"
+          *ngIf="emailField.errors?.['email'] && (emailField.dirty || emailField.touched)">
+          Invalid email format!
+        </small>
       </div>
 
-      <div class="form-group">
-        <label for="username">Username</label>
+      <div class="form-group floating-group">
         <input
           id="username"
           type="text"
           name="username"
           [(ngModel)]="username"
-          placeholder="Choose a username"
+          #usernameField="ngModel"
+          required
+          placeholder=" "
+          [class.invalid-input]="usernameField.invalid && (usernameField.dirty || usernameField.touched)"
         />
+        <label for="username">Username</label>
+        <small class="error"
+          *ngIf="usernameField.invalid && (usernameField.dirty || usernameField.touched)">
+          Username is required!
+        </small>
       </div>
 
-      <div class="form-group">
-        <label for="password">Password</label>
+      <div class="form-group floating-group">
         <input
           id="password"
           type="password"
           name="password"
           [(ngModel)]="password"
-          placeholder="Create a password"
+          #passwordField="ngModel"
+          required
+          minlength="6"
+          placeholder=" "
+          [class.invalid-input]="passwordField.invalid && (passwordField.dirty || passwordField.touched)"
         />
+        <label for="password">Password</label>
+        <small class="error"
+          *ngIf="passwordField.errors?.['required'] && (passwordField.dirty || passwordField.touched)">
+          Password is required!
+        </small>
+        <small class="error"
+          *ngIf="passwordField.errors?.['minlength'] && (passwordField.dirty || passwordField.touched)">
+          Minimum 6 characters required!
+        </small>
       </div>
 
-      <div class="form-group">
-        <label for="confirmPassword">Confirm Password</label>
+      <div class="form-group floating-group">
         <input
           id="confirmPassword"
           type="password"
           name="confirmPassword"
           [(ngModel)]="confirmPassword"
-          placeholder="Confirm your password"
+          #confirmPasswordField="ngModel"
+          required
+          placeholder=" "
+          [class.invalid-input]="
+            (confirmPasswordField.invalid && (confirmPasswordField.dirty || confirmPasswordField.touched))
+            || (confirmPassword && password !== confirmPassword)
+          "
         />
+        <label for="confirmPassword">Confirm Password</label>
+        <small class="error"
+          *ngIf="confirmPasswordField.errors?.['required'] && (confirmPasswordField.dirty || confirmPasswordField.touched)">
+          Confirm password is required!
+        </small>
+        <small class="error"
+          *ngIf="confirmPassword && password !== confirmPassword">
+          Passwords do not match!
+        </small>
       </div>
 
-      <button type="submit">Sign Up</button>
+      <button type="submit">Create Account</button>
 
       <div class="login-link">
         Already have an account?

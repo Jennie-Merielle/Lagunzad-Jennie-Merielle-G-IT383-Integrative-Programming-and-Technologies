@@ -6,8 +6,6 @@
     <span></span>
     <span></span>
     <span></span>
-    <span></span>
-    <span></span>
   </div>
 
   <div
@@ -20,28 +18,52 @@
     <h2>𐙚˚࿔ Welcome Back 𝜗𝜚</h2>
     <p>Please login to continue</p>
 
-    <form (ngSubmit)="onLogin()">
-      <div class="form-group">
-        <label>Username</label>
+    <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+      <div class="form-group floating-group">
         <input
+          id="username"
           type="text"
           name="username"
           [(ngModel)]="username"
-          placeholder="Enter your username"
+          #usernameField="ngModel"
+          required
+          placeholder=" "
+          [class.invalid-input]="usernameField.invalid && (usernameField.dirty || usernameField.touched)"
         />
+        <label for="username">Username</label>
+
+        <small class="error"
+          *ngIf="usernameField.errors?.['required'] && (usernameField.dirty || usernameField.touched)">
+          Username is required!
+        </small>
       </div>
 
-      <div class="form-group">
-        <label>Password</label>
+      <div class="form-group floating-group">
         <input
+          id="password"
           type="password"
           name="password"
           [(ngModel)]="password"
-          placeholder="Enter your password"
+          #passwordField="ngModel"
+          required
+          minlength="6"
+          placeholder=" "
+          [class.invalid-input]="passwordField.invalid && (passwordField.dirty || passwordField.touched)"
         />
+        <label for="password">Password</label>
+
+        <small class="error"
+          *ngIf="passwordField.errors?.['required'] && (passwordField.dirty || passwordField.touched)">
+          Password is required!
+        </small>
+
+        <small class="error"
+          *ngIf="passwordField.errors?.['minlength'] && (passwordField.dirty || passwordField.touched)">
+          Minimum 6 characters required!
+        </small>
       </div>
 
-      <button type="submit">Login </button>
+      <button type="submit">Login</button>
 
       <div class="signup-link">
         Don’t have an account?

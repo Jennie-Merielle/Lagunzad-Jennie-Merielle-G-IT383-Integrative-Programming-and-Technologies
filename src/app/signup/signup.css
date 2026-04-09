@@ -13,8 +13,8 @@
   background:
     radial-gradient(circle at top left, #ffe6f1 0%, transparent 30%),
     radial-gradient(circle at bottom right, #ffc9df 0%, transparent 30%),
-    linear-gradient(135deg, #fff5fa, #ffdcea, #ffc1dd);
-  padding: 20px;
+    linear-gradient(135deg, #fff8fb, #fdebf3, #f9dce8);
+  padding: 24px;
 }
 
 .signup-container::before,
@@ -23,9 +23,9 @@
   position: absolute;
   inset: -20%;
   background:
-    radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.18), transparent 18%),
-    radial-gradient(circle at 70% 65%, rgba(255, 182, 193, 0.20), transparent 20%);
-  filter: blur(40px);
+    radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.16), transparent 18%),
+    radial-gradient(circle at 70% 65%, rgba(255, 182, 193, 0.18), transparent 20%);
+  filter: blur(42px);
   animation: meshMove 20s ease-in-out infinite alternate;
   z-index: 0;
 }
@@ -40,7 +40,7 @@
     transform: translate(0, 0) scale(1) rotate(0deg);
   }
   100% {
-    transform: translate(30px, -20px) scale(1.08) rotate(12deg);
+    transform: translate(30px, -20px) scale(1.08) rotate(10deg);
   }
 }
 
@@ -69,7 +69,7 @@
   background: rgba(255, 255, 255, 0.95);
   transform: translate(-50%, -50%);
   border-radius: 999px;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
 .sparkles span::before {
@@ -99,7 +99,7 @@
   }
   50% {
     transform: translateY(45vh) rotate(90deg) scale(1);
-    opacity: 0.9;
+    opacity: 0.85;
   }
   100% {
     transform: translateY(-10vh) rotate(180deg) scale(0.6);
@@ -111,14 +111,14 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 460px;
-  padding: 36px 30px;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.30);
+  max-width: 500px;
+  padding: 38px 32px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
-    0 24px 70px rgba(255, 105, 180, 0.18),
+    0 24px 70px rgba(214, 92, 145, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
   animation: cardIn 0.9s ease;
 }
@@ -126,7 +126,7 @@
 @keyframes cardIn {
   from {
     opacity: 0;
-    transform: translateY(30px) scale(0.97);
+    transform: translateY(24px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -136,67 +136,87 @@
 
 .signup-box h2 {
   text-align: center;
-  color: #d63384;
-  font-size: 36px;
+  color: #cf3e87;
+  font-size: 38px;
+  line-height: 1.2;
   margin: 0 0 10px;
+  font-weight: 700;
 }
 
 .signup-box p {
   text-align: center;
-  color: #9d4b73;
+  color: #9a617c;
   font-size: 15px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 7px;
-  color: #c2185b;
-  font-weight: 700;
+.floating-group {
+  position: relative;
 }
 
-.form-group input {
+.floating-group input {
   width: 100%;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 182, 193, 0.45);
+  padding: 24px 16px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 190, 208, 0.75);
   outline: none;
   background: rgba(255, 255, 255, 0.72);
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  font-size: 16px;
+  color: #8b4c6b;
 }
 
-.form-group input:focus {
-  background: white;
-  box-shadow: 0 0 18px rgba(255, 79, 163, 0.28);
-  border-color: rgba(255, 105, 180, 0.5);
+.floating-group input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #f08dbf;
+  box-shadow: 0 0 0 4px rgba(240, 141, 191, 0.14);
+}
+
+.floating-group label {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  color: #b2708e;
+  font-size: 15px;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  background: transparent;
+}
+
+.floating-group input:focus + label,
+.floating-group input:not(:placeholder-shown) + label {
+  top: 8px;
+  font-size: 11px;
+  color: #cf3e87;
+  letter-spacing: 0.2px;
 }
 
 button {
   width: 100%;
-  padding: 13px;
-  border-radius: 14px;
+  padding: 14px;
+  border-radius: 16px;
   border: none;
-  background: linear-gradient(135deg, #ff4fa3, #ff85c1);
+  background: linear-gradient(135deg, #f857a6, #f08bc1);
   color: white;
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 24px rgba(255, 79, 163, 0.35);
-  margin-top: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 12px 24px rgba(248, 87, 166, 0.24);
+  margin-top: 10px;
 }
 
 button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(255, 79, 163, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px rgba(248, 87, 166, 0.3);
 }
 
 button:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .login-link {
@@ -207,11 +227,53 @@ button:active {
 }
 
 .login-link a {
-  color: #d63384;
+  color: #cf3e87;
   font-weight: 700;
   text-decoration: none;
 }
 
 .login-link a:hover {
   text-decoration: underline;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #e14a68;
+  font-size: 13px;
+  font-weight: 600;
+  animation: fadeError 0.22s ease;
+}
+
+.error::before {
+  content: "!";
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(225, 74, 104, 0.12);
+  color: #e14a68;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.invalid-input {
+  border: 1.5px solid #e14a68 !important;
+  box-shadow: 0 0 0 4px rgba(225, 74, 104, 0.10) !important;
+}
+
+@keyframes fadeError {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
