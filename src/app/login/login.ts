@@ -24,6 +24,7 @@ export class Login {
   }
 
   onLogin() {
+    localStorage.setItem('username', this.username);
     this.router.navigate(['/admin-user']);
   }
 }

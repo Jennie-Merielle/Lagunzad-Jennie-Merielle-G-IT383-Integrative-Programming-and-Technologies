@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './admin-user.html',
-  styleUrl: './admin-user.css'
+  styleUrls: ['./admin-user.css']
 })
 export class AdminUser {
   selectedRole = '';
@@ -16,12 +16,12 @@ export class AdminUser {
 
   selectRole(role: string) {
     this.selectedRole = role;
+    localStorage.setItem('role', role);
 
-    // ⬇️ navigate after click
     if (role === 'Admin') {
-      this.router.navigate(['/admin']);
+      this.router.navigate(['/admin-dashboard']);
     } else {
-      this.router.navigate(['/user']);
+      this.router.navigate(['/user-dashboard']);
     }
   }
 }
