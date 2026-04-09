@@ -9,210 +9,299 @@ import { Router } from '@angular/router';
   template: `
     <div class="page">
       <aside class="sidebar">
-        <h2>𐙚˚࿔ Admin 𝜗𝜚˚</h2>
+        <div class="brand">𐙚˚࿔ Admin</div>
+
         <button (click)="setSection('overview')">Overview</button>
-        <button (click)="setSection('users')">Manage Users</button>
+        <button (click)="setSection('users')">Registered Users</button>
         <button (click)="setSection('reports')">Reports</button>
         <button (click)="setSection('settings')">Settings</button>
-        <button class="logout" (click)="logout()">Logout</button>
+
+        <button class="logout" (click)="logout()">Log Out</button>
       </aside>
 
       <main class="content">
-        <div class="top">
-          <h1>Admin Dashboard</h1>
-          <p>Welcome, {{ username }}!</p>
-        </div>
+        <section class="hero">
+          <div class="hero-tag">𝜗𝜚 Admin Dashboard</div>
+          <h1>Welcome, {{ username }}</h1>
+          <p>Manage users, reports, and system settings in one place.</p>
+        </section>
 
-        <div class="cards">
-          <div class="card">
-            <h3>Total Users</h3>
-            <p>{{ users.length }}</p>
+        <section class="stats">
+          <div class="stat-card">
+            <span>Total Users</span>
+            <h2>{{ registeredUsers.length }}</h2>
           </div>
-          <div class="card">
-            <h3>Pending Reports</h3>
-            <p>{{ reports.length }}</p>
+
+          <div class="stat-card">
+            <span>Reports</span>
+            <h2>{{ reports.length }}</h2>
           </div>
-          <div class="card">
-            <h3>System Status</h3>
-            <p>Active</p>
+
+          <div class="stat-card">
+            <span>Status</span>
+            <h2>Active</h2>
           </div>
-        </div>
+        </section>
 
         <section class="panel" *ngIf="activeSection === 'overview'">
-          <h2>Overview</h2>
-          <p>Admin can manage users, review reports, and control settings.</p>
+          <h3>𐙚˚࿔ Overview</h3>
+          <p>
+            This admin dashboard is for managing registered users and reviewing
+            basic system information.
+          </p>
         </section>
 
         <section class="panel" *ngIf="activeSection === 'users'">
-          <h2>Manage Users</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Role</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let user of users">
-                <td>{{ user.name }}</td>
-                <td>{{ user.role }}</td>
-                <td>{{ user.status }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="panel-head">
+            <h3>𝜗𝜚 Registered Users</h3>
+          </div>
+
+          <div class="table-wrap" *ngIf="registeredUsers.length > 0; else noUsers">
+            <table>
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of registeredUsers">
+                  <td>{{ user.fullName }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.username }}</td>
+                  <td>{{ user.role || 'User' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ng-template #noUsers>
+            <div class="empty-state">
+              <p>No registered users yet.</p>
+            </div>
+          </ng-template>
         </section>
 
         <section class="panel" *ngIf="activeSection === 'reports'">
-          <h2>Reports</h2>
+          <h3>𐙚˚࿔ Reports</h3>
           <ul>
             <li *ngFor="let report of reports">{{ report }}</li>
           </ul>
         </section>
 
         <section class="panel" *ngIf="activeSection === 'settings'">
-          <h2>Settings</h2>
-          <p>System theme: Pink Mode</p>
-          <p>Admin access: Enabled</p>
-          <p>Notifications: On</p>
+          <h3>𝜗𝜚 Settings</h3>
+          <p>Theme: Soft Pink</p>
+          <p>Notifications: Enabled</p>
+          <p>Admin Access: Enabled</p>
         </section>
       </main>
     </div>
   `,
   styles: [`
-    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
 
     .page {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 250px 1fr;
-      background: linear-gradient(135deg, #fff5fa, #ffdcea, #ffc1dd);
+      grid-template-columns: 240px 1fr;
+      background:
+        radial-gradient(circle at top left, #ffe8f1 0%, transparent 28%),
+        radial-gradient(circle at bottom right, #ffd4e5 0%, transparent 30%),
+        linear-gradient(135deg, #fff8fb, #fde7f0, #f9dce8);
+      padding: 18px;
+      gap: 18px;
     }
 
     .sidebar {
-      padding: 24px;
-      margin: 18px;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.35);
-      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 0 20px rgba(255, 105, 180, 0.12);
+      box-shadow: 0 12px 32px rgba(210, 94, 145, 0.10);
     }
 
-    .sidebar h2 {
-      color: #d63384;
+    .brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: #cc3f86;
       margin-bottom: 10px;
     }
 
     .sidebar button {
       border: none;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.6);
-      color: #8b4c6b;
+      background: rgba(255, 255, 255, 0.60);
+      color: #8f5572;
+      padding: 12px 14px;
+      border-radius: 16px;
+      text-align: left;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition: 0.25s ease;
     }
 
     .sidebar button:hover {
-      background: rgba(255,255,255,0.9);
+      background: rgba(255, 255, 255, 0.9);
+      color: #c93680;
+      transform: translateX(4px);
     }
 
     .logout {
       margin-top: auto;
-      background: linear-gradient(135deg, #ff4fa3, #ff85c1) !important;
+      background: linear-gradient(135deg, #f857a6, #f08bc1) !important;
       color: white !important;
+      text-align: center !important;
     }
 
     .content {
-      padding: 24px 24px 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .top, .panel, .card {
-      background: rgba(255,255,255,0.35);
-      backdrop-filter: blur(16px);
-      border-radius: 20px;
-      box-shadow: 0 10px 24px rgba(255, 105, 180, 0.12);
+    .hero,
+    .stat-card,
+    .panel {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      box-shadow: 0 12px 32px rgba(210, 94, 145, 0.10);
     }
 
-    .top {
-      padding: 24px;
-      margin-bottom: 20px;
+    .hero {
+      padding: 28px;
     }
 
-    .top h1 {
+    .hero-tag {
+      color: #c93680;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
       margin: 0;
-      color: #d63384;
+      font-size: 38px;
+      color: #cc3f86;
+      font-weight: 700;
     }
 
-    .top p {
-      margin-top: 6px;
-      color: #8b4c6b;
+    .hero p {
+      margin-top: 10px;
+      color: #8f5572;
+      font-size: 15px;
     }
 
-    .cards {
+    .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-bottom: 20px;
     }
 
-    .card {
-      padding: 20px;
+    .stat-card {
+      padding: 22px;
     }
 
-    .card h3 {
-      margin: 0 0 10px;
-      color: #c2185b;
+    .stat-card span {
+      color: #9a6780;
+      font-size: 14px;
     }
 
-    .card p {
-      margin: 0;
-      font-size: 28px;
+    .stat-card h2 {
+      margin: 10px 0 0;
+      font-size: 30px;
+      color: #cc3f86;
       font-weight: 700;
-      color: #d63384;
     }
 
     .panel {
       padding: 24px;
     }
 
-    .panel h2 {
+    .panel h3 {
       margin-top: 0;
-      color: #c2185b;
+      margin-bottom: 16px;
+      color: #c93680;
+      font-size: 22px;
+    }
+
+    .panel p,
+    .panel li {
+      color: #8f5572;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    thead {
+      background: rgba(248, 87, 166, 0.10);
     }
 
     th, td {
-      padding: 12px;
+      padding: 14px 16px;
       text-align: left;
-      border-bottom: 1px solid rgba(255, 182, 193, 0.5);
-      color: #8b4c6b;
+      border-bottom: 1px solid rgba(222, 170, 194, 0.35);
+      color: #8f5572;
+      font-size: 14px;
+    }
+
+    th {
+      color: #c93680;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.45);
+      text-align: center;
     }
 
     ul {
-      color: #8b4c6b;
       padding-left: 20px;
+      margin: 0;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 950px) {
       .page {
         grid-template-columns: 1fr;
       }
 
-      .content {
-        padding: 18px;
+      .stats {
+        grid-template-columns: 1fr;
       }
 
-      .cards {
-        grid-template-columns: 1fr;
+      .hero h1 {
+        font-size: 30px;
       }
     }
   `]
@@ -222,22 +311,21 @@ export class AdminDashboard {
   role = localStorage.getItem('role');
   activeSection = 'overview';
 
-  users = [
-    { name: 'Jennie', role: 'Admin', status: 'Active' },
-    { name: 'Maria', role: 'User', status: 'Active' },
-    { name: 'John', role: 'User', status: 'Inactive' }
+  reports = [
+    'Monthly user activity summary',
+    'Registration review report',
+    'System maintenance update'
   ];
 
-  reports = [
-    'User registration report',
-    'System activity report',
-    'Monthly summary report'
-  ];
+  registeredUsers: any[] = [];
 
   constructor(private router: Router) {
     if (this.role !== 'Admin') {
       this.router.navigate(['/admin-user']);
     }
+
+    const savedUsers = localStorage.getItem('registeredUsers');
+    this.registeredUsers = savedUsers ? JSON.parse(savedUsers) : [];
   }
 
   setSection(section: string) {

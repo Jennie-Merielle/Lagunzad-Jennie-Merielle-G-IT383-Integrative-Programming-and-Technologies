@@ -19,6 +19,20 @@ export class Signup {
   constructor(private router: Router) {}
 
   onSignup() {
+    const newUser = {
+      fullName: this.fullName,
+      email: this.email,
+      username: this.username,
+      password: this.password,
+      role: 'User'
+    };
+
+    const existingUsers = localStorage.getItem('registeredUsers');
+    const users = existingUsers ? JSON.parse(existingUsers) : [];
+
+    users.push(newUser);
+    localStorage.setItem('registeredUsers', JSON.stringify(users));
+
     alert('Signup successful!');
     this.router.navigate(['/']);
   }
