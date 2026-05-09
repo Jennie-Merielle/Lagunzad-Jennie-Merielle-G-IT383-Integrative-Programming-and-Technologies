@@ -1,30 +1,49 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../core/auth.service';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './login.html',
-  styleUrl: './login.css'
+  styleUrls: ['./login.css']
 })
+
 export class Login {
+
   username = '';
   password = '';
+  loginError = '';
 
-  glowX = 0;
-  glowY = 0;
+  constructor(
+    private router: Router,
+    private auth: AuthService
+  ) {}
 
-  constructor(private router: Router) {}
+  onLogin(form: any) {
+  if (form.invalid) return;
 
-  moveGlow(event: MouseEvent) {
-    this.glowX = event.clientX;
-    this.glowY = event.clientY;
+  const user = this.auth.login(this.username, this.password);
+
+  if (!user) {
+    this.loginError = 'Invalid username or password';
+    return;
   }
 
-  onLogin() {
-    localStorage.setItem('username', this.username);
-    this.router.navigate(['/admin-user']);
+  localStorage.setItem('currentUser', JSON.stringify(user));
+  localStorage.setItem('role', user.role);
+
+  // ✅ redirect properly
+  if (user.role === 'Admin') {
+    this.router.navigate(['/admin-dashboard']);
+  } else {
+    this.router.navigate([
+  user.role === 'Admin' ? '/admin-dashboard' : '/user-dashboard'
+]);
   }
+}
 }

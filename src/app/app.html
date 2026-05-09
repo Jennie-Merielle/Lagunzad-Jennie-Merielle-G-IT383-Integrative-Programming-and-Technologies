@@ -1,1 +1,17 @@
-<router-outlet></router-outlet>
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <h2>My SaaS App</h2>
+
+    <a routerLink="/admin-dashboard">Admin Dashboard</a>
+    <a routerLink="/user-dashboard">User Dashboard</a>
+    <a routerLink="/">Logout</a>
+
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

@@ -1,0 +1,72 @@
+.container {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  background: #ffe6f0;
+  min-height: 100vh;
+  font-family: Arial;
+}
+
+.card {
+  width: 520px;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+}
+
+.profile {
+  text-align: center;
+}
+
+.profile img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid pink;
+}
+
+h2 {
+  color: #ff4da6;
+}
+
+h3 {
+  color: #ff66b2;
+}
+
+textarea {
+  width: 100%;
+  border-radius: 10px;
+  padding: 8px;
+  border: 1px solid pink;
+}
+
+p {
+  background: #fff0f5;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+button {
+  background: pink;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff66b2;
+  color: white;
+}
+
+.logout {
+  background: #ff4d6d;
+  color: white;
+}

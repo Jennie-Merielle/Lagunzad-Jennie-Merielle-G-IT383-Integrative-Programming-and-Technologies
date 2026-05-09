@@ -1,79 +1,48 @@
-<div class="signup-container">
-  <div class="sparkles">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+<div class="auth-wrapper">
+  <div class="auth-card">
 
-  <div class="signup-box">
-    <h2>𐙚˚࿔ Create Account 𝜗𝜚</h2>
-    <p>Please fill in the form to sign up</p>
+    <h2>Create Account</h2>
 
-    <form (ngSubmit)="onSignup()">
-      <div class="form-group">
-        <label for="fullName">Full Name</label>
-        <input
-          id="fullName"
-          type="text"
-          name="fullName"
-          [(ngModel)]="fullName"
-          placeholder="Enter your full name"
-        />
-      </div>
+    <form #f="ngForm" (ngSubmit)="onSignup(f)">
 
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          name="email"
-          [(ngModel)]="email"
-          placeholder="Enter your email"
-        />
-      </div>
+      <input [(ngModel)]="fullName" name="fullName" placeholder="Full Name" required />
 
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input
-          id="username"
-          type="text"
-          name="username"
-          [(ngModel)]="username"
-          placeholder="Choose a username"
-        />
-      </div>
+      <input [(ngModel)]="email"
+             name="email"
+             placeholder="Email"
+             (input)="validateFields()"
+             required />
 
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          name="password"
-          [(ngModel)]="password"
-          placeholder="Create a password"
-        />
-      </div>
+      <small class="error">{{ emailError }}</small>
 
-      <div class="form-group">
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-          id="confirmPassword"
-          type="password"
-          name="confirmPassword"
-          [(ngModel)]="confirmPassword"
-          placeholder="Confirm your password"
-        />
-      </div>
+      <input [(ngModel)]="username" name="username" placeholder="Username" required />
 
-      <button type="submit">Sign Up</button>
+      <input [(ngModel)]="password"
+             name="password"
+             type="password"
+             placeholder="Password"
+             (input)="validateFields()"
+             required />
 
-      <div class="login-link">
-        Already have an account?
-        <a routerLink="/">Login</a>
-      </div>
+      <small class="error">{{ passwordError }}</small>
+
+      <input [(ngModel)]="confirmPassword"
+             name="confirmPassword"
+             type="password"
+             placeholder="Confirm Password"
+             (input)="validateFields()"
+             required />
+
+      <small class="error">{{ confirmError }}</small>
+
+      <select [(ngModel)]="role" name="role">
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <button type="submit">Create Account</button>
+
     </form>
+
   </div>
 </div>

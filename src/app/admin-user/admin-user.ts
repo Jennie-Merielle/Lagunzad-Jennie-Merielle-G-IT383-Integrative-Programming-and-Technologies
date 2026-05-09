@@ -14,9 +14,8 @@ export class AdminUser {
 
   constructor(private router: Router) {}
 
-  selectRole(role: string) {
+  selectRole(role: string): void {
     this.selectedRole = role;
-    localStorage.setItem('role', role);
 
     if (role === 'Admin') {
       this.router.navigate(['/admin-dashboard']);

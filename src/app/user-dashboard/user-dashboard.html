@@ -1,0 +1,48 @@
+<div class="container">
+
+  <div class="card">
+
+    <div class="profile">
+      <img [src]="profileImage" />
+
+      <input *ngIf="editMode" type="file" (change)="changeImage($event)" />
+
+      <h2>Hi, I'm {{ username }} 💕</h2>
+    </div>
+
+    <div class="buttons">
+      <button (click)="toggleEdit()">
+        {{ editMode ? 'Cancel' : 'Edit ✏️' }}
+      </button>
+
+      <button *ngIf="editMode" (click)="save()">Save 💾</button>
+      <button class="logout" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="section">
+
+      <h3>About</h3>
+      <textarea *ngIf="editMode" [(ngModel)]="portfolio.about"></textarea>
+      <p *ngIf="!editMode">{{ portfolio.about }}</p>
+
+      <h3>Hobbies</h3>
+      <textarea *ngIf="editMode" [(ngModel)]="portfolio.hobbies"></textarea>
+      <p *ngIf="!editMode">{{ portfolio.hobbies }}</p>
+
+      <h3>Skills</h3>
+      <textarea *ngIf="editMode" [(ngModel)]="portfolio.skills"></textarea>
+      <p *ngIf="!editMode">{{ portfolio.skills }}</p>
+
+      <h3>Education</h3>
+      <textarea *ngIf="editMode" [(ngModel)]="portfolio.education"></textarea>
+      <p *ngIf="!editMode">{{ portfolio.education }}</p>
+
+      <h3>Contact</h3>
+      <textarea *ngIf="editMode" [(ngModel)]="portfolio.contact"></textarea>
+      <p *ngIf="!editMode">{{ portfolio.contact }}</p>
+
+    </div>
+
+  </div>
+
+</div>

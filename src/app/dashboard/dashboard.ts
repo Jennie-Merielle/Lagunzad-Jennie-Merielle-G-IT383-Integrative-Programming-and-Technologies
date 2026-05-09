@@ -1,0 +1,5 @@
+template: `
+<h2>User Dashboard</h2>
+<p>Welcome {{ username }}</p>
+<button (click)="logout()">Logout</button>
+`
